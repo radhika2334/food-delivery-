@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Velvet Blue</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <form class="auth-card" id="registerForm">
+            <h2>Create Account</h2>
+            <p>Join Velvet Blue Food Delivery</p>
+            
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <select id="role">
+                    <option value="user">Customer</option>
+                    <option value="delivery">Delivery Partner</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-main">Register Now</button>
+            <p class="switch-auth">Already have an account? <a href="login.html">Login here</a></p>
+        </form>
+    </div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const userData = {
+            username: document.getElementById('username').value,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+            role: document.getElementById('role').value
+        };
+
+        try {
+            // FIXED: Changed /auth/register to /api/register
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData)
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+                alert("Registration Successful! Please login.");
+                window.location.href = 'login.html';
+            } else {
+                alert("Error: " + result.error);
+            }
+        } catch (err) {
+            alert("Connection error. Is the server running?");
+        }
+    });
+</script>
+</body>
+</html>

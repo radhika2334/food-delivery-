@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Portal | Velvet Blue</title>
+    <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body class="admin-page"> <div class="admin-header">
+        <h2 style="margin:0;">Velvet Blue | Delivery Portal</h2>
+        <a href="index.html" style="color:white; text-decoration:none;">Go to Shop</a>
+    </div>
+
+    <div class="container">
+        <div class="stats-row">
+            <div class="card">
+                <h3>My Active Tasks</h3>
+                <p id="task-count" style="font-size: 2rem; color: #1a237e; font-weight: bold;">0</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3 style="color: #1a237e;">Current Deliveries</h3>
+            <hr>
+            <div id="delivery-list" class="delivery-grid">
+                </div>
+        </div>
+    </div>
+<script>
+async function loadDeliveryTasks() {
+    try {
+        const res = await fetch('/api/orders');
+        const orders = await res.json();
+        const list = document.getElementById('delivery-list');
+        
+        // Filter for "Pending" orders only
+        const activeTasks = orders.filter(o => o.status === 'Pending' || o.status === 'pending');
+        
+        // Update the big counter in the top card
+        document.getElementById('task-count').innerText = activeTasks.length;
+
+        if (activeTasks.length === 0) {
+            list.innerHTML = "<p style='padding: 20px;'>No pending deliveries at the moment.</p>";
+            return;
+        }
+
+        list.innerHTML = activeTasks.map(order => {
+            // Correctly parse the items that show as [object Object] in admin
+            let itemsDisplay = "";
+            try {
+                const itemsArray = typeof order.items === 'string' ? JSON.parse(order.items) : order.items;
+                itemsDisplay = itemsArray.map(i => `${i.name} x${i.quantity || 1}`).join(", ");
+            } catch (e) {
+                itemsDisplay = "Order details unavailable";
+            }
+
+            return `
+                <div class="delivery-card">
+                    <h4>Order #${order.id}</h4>
+                    <p><strong>Items:</strong> ${itemsDisplay}</p>
+                    <p><strong>Total:</strong> Rs. ${order.total_price}</p>
+                    <button class="btn-complete" onclick="markAsDelivered(${order.id})">
+                        Mark as Delivered
+                    </button>
+                </div>
+            `;
+        }).join('');
+    } catch (error) {
+        console.error("Fetch error:", error);
+    }
+}
+
+// Ensure the function runs when the page opens
+window.onload = loadDeliveryTasks;
+</script>
+<script src="js/delivery.js"></script>
+
+</body>
+</html>
+

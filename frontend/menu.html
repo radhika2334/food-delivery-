@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Menu - Food Delivery</title>
+    <style>
+        :root {
+            --primary: #6F4E37; /* Coffee Brown */
+            --secondary: #f4f1ea;
+            --accent: #d4a373;
+            --dark: #333;
+        }
+
+        body 
+        <nav style="background: #6F4E37; padding: 15px; text-align: right;">
+    <a href="cart.html" style="color: white; text-decoration: none; font-weight: bold; border: 1px solid white; padding: 8px 15px; border-radius: 5px;">
+        🛒 View My Cart
+    </a>
+</nav>
+        {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .category-title {
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-info h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .item-info p {
+            color: #777;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .add-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Menu</h1>
+    <p>Freshly brewed and cooked with love</p>
+</header>
+
+<div class="container">
+    
+    <h2 class="category-title">Coffee Selection</h2>
+    <div class="menu-grid">
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Espresso</h3>
+                <p>Rich and bold single shot.</p>
+                <span class="price">Rs. 120</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Americano</h3>
+                <p>Espresso with hot water.</p>
+                <span class="price">Rs. 150</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Cafe Latte</h3>
+                <p>Espresso with steamed milk.</p>
+                <span class="price">Rs. 180</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Cappuccino</h3>
+                <p>Espresso with thick milk foam.</p>
+                <span class="price">Rs. 190</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Caramel Macchiato</h3>
+                <p>Vanilla milk marked with espresso.</p>
+                <span class="price">Rs. 230</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Flat White</h3>
+                <p>Smooth micro-foam over espresso.</p>
+                <span class="price">Rs. 200</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <h2 class="category-title">Tea & Beverages</h2>
+    <div class="menu-grid">
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Masala Tea</h3>
+                <p>Spiced milk tea with herbs.</p>
+                <span class="price">Rs. 80</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Green Tea</h3>
+                <p>Healthy and refreshing.</p>
+                <span class="price">Rs. 100</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <h2 class="category-title">Main Courses</h2>
+    <div class="menu-grid">
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Momo (Veg/Buff/Chicken)</h3>
+                <p>Steamed dumplings with spicy chutney.</p>
+                <span class="price">Starting Rs. 150</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Chowmein</h3>
+                <p>Stir-fried noodles with veggies/meat.</p>
+                <span class="price">Starting Rs. 140</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Pizza (Veg/Buff/Chicken)</h3>
+                <p>Thin crust with fresh toppings.</p>
+                <span class="price">Starting Rs. 350</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <h2 class="category-title">Desserts</h2>
+    <div class="menu-grid">
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Chocolate Brownie</h3>
+                <p>Served warm with chocolate sauce.</p>
+                <span class="price">Rs. 120</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <div class="item-info">
+                <h3>Cheesecake</h3>
+                <p>New York style creamy delight.</p>
+                <span class="price">Rs. 250</span>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+    // Ensure price is a valid number, default to 0 if something goes wrong
+    const validPrice = isNaN(price) ? 0 : price;
+    cart.push({ name: name, price: validPrice });
+    localStorage.setItem('cafeCart', JSON.stringify(cart));
+    alert(name + " added to cart!");
+}
+
+document.querySelectorAll('.add-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        const item = button.parentElement.querySelector('h3').innerText;
+        const priceText = button.parentElement.querySelector('.price').innerText;
+        
+        // BETTER LOGIC: This removes ALL text and keeps ONLY the numbers
+        const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+        
+        addToCart(item, price);
+    });
+});
+
+</script>
+
+<div style="text-align: right; padding: 10px;">
+    <a href="cart.html" style="background-color: #d4a373; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+        🛒 View My Cart
+    </a>
+</div>
+
+
+</body>
+</html>

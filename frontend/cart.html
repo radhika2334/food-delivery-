@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart - Velvet Blue</title>
+    <link rel="stylesheet" href="css/style.css"> </head>
+
+    <body class="auth-page"> 
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Your Order Summary</h2>
+            
+            <div id="cart-list" class="cart-items-container">
+                </div>
+
+            <div class="total-section">
+                <h3>Total: Rs. <span id="cart-total">0</span></h3>
+            </div>
+
+            <div class="payment-method">
+                <p><strong>Payment Method:</strong></p>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="payment" value="Cash" checked> 
+                        <span>Cash on Delivery</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="Online"> 
+                        <span>Online Payment</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="cart-actions">
+                <button onclick="processCheckout()" class="btn-main">Confirm Order</button>
+                <button onclick="clearCart()" class="btn-secondary">Clear Cart</button>
+            </div>
+            
+            <br>
+            <p class="switch-auth"><a href="menu.html">← Back to Menu</a></p>
+        </div>
+    </div>
+
+    <script>
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+            const listContainer = document.getElementById('cart-list');
+            const totalElement = document.getElementById('cart-total');
+            
+            listContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                listContainer.innerHTML = '<p>Your cart is empty!</p>';
+                totalElement.innerText = '0';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const price = item.price || 0; 
+                total += price;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'cart-item';
+                itemRow.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>Rs. ${price}</span>
+                    <button onclick="removeItem(${index})" style="background:#ff4d4d; color:white; border:none; border-radius:5px; padding:5px 10px; cursor:pointer;">Remove</button>
+                `;
+                listContainer.appendChild(itemRow);
+            });
+
+            totalElement.innerText = total;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cafeCart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem('cafeCart');
+            displayCart();
+        }
+
+        async function processCheckout() {
+            const cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+            if (cart.length === 0) return alert("Your cart is empty!");
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            try {
+                    const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items: cart, paymentMethod: paymentMethod })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    alert("Order placed successfully! ID: " + data.orderId);
+                    localStorage.removeItem('cafeCart');
+                    window.location.href = 'menu.html';
+                } else {
+                    alert("Error: " + data.error);
+                }
+            } catch (err) {
+                alert("Server is offline. Did you fix the 'db' error in database.js?");
+            }
+        }
+
+        window.onload = displayCart;
+    </script>
+</body>
+</html>

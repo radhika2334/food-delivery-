@@ -1,0 +1,403 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #c38989; /* Clean White Background */
+    color: #333333; /* Dark Gray Text for readability */
+    line-height: 1.6;
+}
+
+/* Header styling */
+.main-header {
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1a1a1a;
+    color: white;
+}
+
+/* Hero Section with dark overlay for text visibility */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* Category Grid */
+.categories-section {
+    padding: 50px;
+    text-align: center;
+}
+
+.categories-section h2 {
+    margin-bottom: 30px;
+    color: #1a1a1a;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    height: 200px;
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image isn't stretched */
+}
+
+/* Text on top of images */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7); /* Dark background behind text */
+    padding: 10px;
+    color: white;
+}
+
+/* Add this to style.css if it's missing */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f7f6; /* Or your preferred background color */
+}
+
+.auth-container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+
+/* Center the login card on the page */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5; /* Light gray background */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* The White Card Container */
+.auth-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-card h2 {
+    color: #004a99; /* Deep blue for the heading */
+    margin-bottom: 10px;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: #f9f9f9;
+}
+
+/* The Main Blue Login Button */
+.btn-main {
+    width: 100%;
+    padding: 12px;
+    background-color: #004a99; /* The specific blue from your first image */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-main:hover {
+    background-color: #003366;
+}
+
+/* Links at the bottom */
+.switch-auth {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.switch-auth a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+
+/* Ensure the top section is dark and text is white */
+.hero {
+    background-color: #4a3434; /* The dark brown from your image */
+    padding: 60px 20px;
+    text-align: center;
+    color: white; /* Forces all text in this section to be white */
+}
+
+.hero-content h1, .hero-content p {
+    color: white !important;
+    margin-bottom: 20px;
+}
+
+/* Styling the buttons to look professional */
+.auth-buttons {
+    margin-top: 30px;
+}
+
+.btn-login, .btn-register {
+    text-decoration: none;
+    padding: 12px 25px;
+    margin: 0 10px;
+    border-radius: 30px; /* Rounded look like your original UI */
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+/* Specific Blue Button for Login */
+.btn-login {
+    background-color: #007bff;
+    color: white !important;
+}
+
+/* Specific White Button for Register */
+.btn-register {
+    background-color: white;
+    color: #4a3434 !important; /* Dark brown text on white button */
+}
+
+.btn-login:hover, .btn-register:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+/* Extra spacing for the cart list */
+.cart-items-container {
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+/* Radio button styling */
+.radio-group {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+/* Action buttons */
+.cart-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #885656;
+    color: white;
+}
+
+/* Container for the delivery cards */
+.delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* Individual Order Card */
+.delivery-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 6px solid #1a237e; /* The Blue Accent */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.delivery-card:hover {
+    transform: translateY(-5px);
+}
+
+.delivery-card h4 {
+    color: #1a237e;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.delivery-card p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+/* Big green button for completion */
+.btn-complete {
+    width: 100%;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* Container for multiple cards */
+.delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual Job Card Style */
+.delivery-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 6px solid #1a237e; /* Matches your Admin Blue */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.delivery-card h4 {
+    color: #1a237e;
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+/* Big Green Action Button */
+.btn-complete {
+    width: 100%;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s ease;
+}
+
+.btn-complete:hover {
+    background-color: #218838;
+}
+
+
+/* Admin Layout Styling */
+.admin-page {
+    background-color: #f4f7f6; /* Light gray background like Admin */
+    margin: 0;
+}
+
+.admin-header {
+    background-color: #1a237e; /* Deep Velvet Blue */
+    color: white;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    min-width: 250px;
+}
+
+.table-container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p>Please enter your details to login</p>
+            
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+
+            <button onclick="login()" class="btn-main">Login</button>
+            
+            <p class="switch-auth">New here? <a href="register.html">Create an account</a></p>
+            <p class="switch-auth"><a href="index.html">Back to Home</a></p>
+        </div>
+    </div>
+
+<script>
+    async function login() {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        try {
+            // FIXED: Changed '/auth/login' to '/api/login' to match your server.js
+           const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                // Save user info so the browser remembers you are logged in
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                alert("Login Successful! Welcome " + data.user.username);
+
+                // Redirect based on the role saved in your database
+                if (data.user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else if (data.user.role === 'delivery') {
+                    window.location.href = 'delivery.html';
+                } else {
+                    window.location.href = 'menu.html';
+                }
+            } else {
+                // This will now show the exact error from your server.js console
+                alert("Login Failed: " + (data.error || "Invalid email or password"));
+            }
+        } catch (error) {
+            console.error("Connection Error:", error);
+            alert("Could not connect to server. Ensure 'npm start' is running in the terminal!");
+        }
+    }
+</script>
+
+</body>
+</html>

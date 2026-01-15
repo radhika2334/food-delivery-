@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Velvet Blue</title>
+    <style>
+        body { 
+            background: #f8f9fa; /* Clean light gray background */
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; 
+            color: #333;
+        }
+        .admin-header { 
+            background: #1a237e; /* Your Velvet Blue color */
+            color: white; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .container { padding: 30px; max-width: 1100px; margin: auto; }
+        
+        /* Stats Section */
+        .stats-row { display: flex; gap: 20px; margin-bottom: 30px; }
+        .card { 
+            background: white; 
+            flex: 1; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .card h3 { margin: 0; font-size: 0.9rem; color: #666; }
+        .card p { margin: 10px 0 0; font-size: 1.5rem; font-weight: bold; color: #1a237e; }
+
+        /* Table Section */
+        .table-container { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+        }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #1a237e; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #eee; color: #333 !important; }
+        
+        /* FIXED: Hover Effect that won't vanish */
+        tr:hover { background-color: #f1f3f5 !important; }
+        tr:hover td { color: #000 !important; }
+
+        .status-badge { 
+            padding: 4px 10px; 
+            border-radius: 15px; 
+            font-size: 0.8rem; 
+            font-weight: bold; 
+        }
+        .pending { background: #ffeeba; color: #856404; }
+        .delivered { background: #d4edda; color: #155724; }
+
+        .btn { border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; color: white; }
+        .btn-done { background: #28a745; margin-right: 5px; }
+        .btn-del { background: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div class="admin-header">
+    <h2 style="margin:0;">Velvet Blue Admin Panel</h2>
+    <a href="index.html" style="color:white; text-decoration:none;">Go to Shop</a>
+</div>
+
+<div class="container">
+    <div class="stats-row">
+        <div class="card"><h3>Orders</h3><p id="count">0</p></div>
+        <div class="card"><h3>Revenue</h3><p id="rev">Rs. 0</p></div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="order-list">
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // 1. Function to load data from the database
+    async function loadOrders() {
+        try {
+            const res = await fetch('/api/orders');
+            const orders = await res.json();
+            const list = document.getElementById('order-list');
+            list.innerHTML = '';
+            
+            let totalRev = 0;
+            
+            orders.forEach(order => {
+                totalRev += order.total_price;
+                
+                // Format the items from JSON to a readable list
+                let itemsDisplay = "";
+                try { 
+                    const itemsArray = JSON.parse(order.items);
+                    // This extracts the 'name' property from your array of objects
+                    itemsDisplay = itemsArray.map(item => `${item.name} x${item.quantity || 1}`).join(", "); 
+                } catch(e) {
+                    itemsDisplay = order.items; 
+                }
+
+                // Inject the row into the table
+                list.innerHTML += `
+                    <tr>
+                        <td>#${order.id}</td>
+                        <td>${itemsDisplay}</td> 
+                        <td>Rs. ${order.total_price}</td>
+                        <td><span class="status-badge ${order.status.toLowerCase()}">${order.status}</span></td>
+                        <td>
+                            <button class="btn btn-done" onclick="updateStatus(${order.id})">Delivered</button>
+                            <button class="btn btn-del" onclick="deleteOrder(${order.id})">Cancel</button>
+                        </td>
+                    </tr>
+                `;
+            }); // <--- THIS WAS MISSING: Closes the forEach loop
+
+            // Update the big number cards at the top
+            document.getElementById('count').innerText = orders.length;
+            document.getElementById('rev').innerText = 'Rs. ' + totalRev;
+
+        } catch (error) {
+            console.error("Error loading orders:", error);
+        }
+    }
+
+    // 2. Function to update order status
+    async function updateStatus(id) {
+        await fetch(`/api/orders/${id}`, { 
+            method: 'PUT', 
+            headers: {'Content-Type': 'application/json'}, 
+            body: JSON.stringify({status: 'Delivered'}) 
+        });
+        loadOrders(); // Refresh the list
+    }
+
+    // 3. Function to delete an order
+    async function deleteOrder(id) {
+        if(confirm("Are you sure you want to delete this order?")) {
+            await fetch(`/api/orders/${id}`, { method: 'DELETE' });
+            loadOrders(); // Refresh the list
+        }
+    }
+
+    // Load everything when page opens
+    window.onload = loadOrders;
+</script>
+</body>
+</html>
